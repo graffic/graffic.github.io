@@ -1,0 +1,25 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+{{- $posts := (site.GetPage "/blog").RegularPagesRecursive }}
+{{- $host := (urls.Parse site.BaseURL).Host }}
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.Params.feedTitle }}</title>
+  <link href="{{ (.OutputFormats.Get "atom").Permalink }}" rel="self"/>
+  <link href="{{ .Permalink }}"/>
+  <updated>{{ (index $posts 0).Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}</updated>
+  <author>
+    <name>{{ site.Params.author }}</name>
+    <email>{{ site.Params.email }}</email>
+    <uri>{{ .Permalink }}</uri>
+  </author>
+  <id>{{ (.OutputFormats.Get "atom").Permalink }}</id>
+  {{- range first 15 $posts }}
+  <entry>
+    <title>{{ .Title }}</title>
+    <link href="{{ .Permalink }}"/>
+    {{- /* Same ids as the old Flask feed, so readers don't show old posts as new. */}}
+    <id>tag:{{ $host }},{{ .Date.Format "2006-01-02" }}:{{ .RelPermalink | strings.TrimPrefix "/blog/" | strings.TrimSuffix "/" }}</id>
+    <updated>{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}</updated>
+    <summary>{{ .Description }}</summary>
+  </entry>
+  {{- end }}
+</feed>

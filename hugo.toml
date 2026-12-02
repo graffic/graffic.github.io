@@ -1,0 +1,63 @@
+baseURL = "https://javier.gr/"
+locale = "en"
+title = "javier.gr - website of Javier Gonel"
+copyright = "Copyright © Javier Gonel 2013"
+theme = "javier"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  author = "Javier Gonel"
+  email = "bolibic@gmail.com"
+  twitter = "graffic"
+  feedTitle = "Javier Gonel personal blog"
+
+  [[params.social]]
+    name = "Github"
+    url = "https://github.com/graffic"
+    icon = "github"
+  [[params.social]]
+    name = "Twitter: @graffic"
+    url = "https://twitter.com/graffic"
+    icon = "twitter"
+  [[params.social]]
+    name = "StackExchange"
+    url = "https://stackexchange.com/users/8795/graffic?tab=accounts"
+    icon = "stack-exchange"
+  [[params.social]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/javiergonel/en"
+    icon = "linkedin"
+  [[params.social]]
+    name = "Goodreads"
+    url = "https://www.goodreads.com/user/show/19641577"
+  [[params.social]]
+    name = "bolibic@gmail.com"
+    url = "mailto:bolibic@gmail.com"
+    icon = "envelope"
+
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 1
+[[menus.main]]
+  name = "Blog"
+  pageRef = "/blog"
+  weight = 2
+
+[services.disqus]
+  shortname = "javiergr"
+
+[markup.highlight]
+  style = "pygments"
+
+# The old site published its feed as Atom at /atom.xml; keep that URL for existing subscribers.
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+[outputFormats.atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  rel = "alternate"
+[outputs]
+  home = ["html", "atom"]
+  section = ["html"]
+  page = ["html"]

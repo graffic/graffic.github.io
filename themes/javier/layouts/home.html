@@ -1,0 +1,33 @@
+{{ define "main" }}
+<div class="row">
+  <div class="col-sm-6">
+    <h1 class="site-title">{{ .Title }}</h1>
+    <div class="index-intro">{{ .Content }}</div>
+  </div>
+  <div class="col-sm-6">
+    {{- with .Params.portrait }}
+    <img class="img-responsive" alt="{{ site.Params.author }}" src="{{ . | relURL }}">
+    {{- end }}
+  </div>
+</div>
+
+<div id="content" class="row">
+  <section class="col-sm-6">
+    <h2>Find me</h2>
+    <div class="list-group">
+      {{- range site.Params.social }}
+      <a class="list-group-item" href="{{ .url }}">
+        {{ with .icon }}<i class="fa fa-{{ . }}"></i>{{ else }}<b>{{ substr .name 0 1 | lower }}</b>{{ end }} {{ .name }}
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  <section class="col-sm-6 summary-list">
+    <h2>Latest blog posts</h2>
+    {{- with site.GetPage "/blog" }}
+    {{ range first 3 .RegularPagesRecursive }}{{ partial "summary.html" . }}{{ end }}
+    <a class="btn btn-primary" href="{{ .RelPermalink }}">More ...</a>
+    {{- end }}
+  </section>
+</div>
+{{ end }}
