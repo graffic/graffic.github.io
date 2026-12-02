@@ -1,7 +1,7 @@
 baseURL = "https://javier.gr/"
 locale = "en"
 title = "javier.gr - website of Javier Gonel"
-copyright = "Copyright © Javier Gonel 2013"
+copyright = "Copyright © Javier Gonel 2026"
 theme = "javier"
 disableKinds = ["taxonomy", "term"]
 
@@ -12,28 +12,21 @@ disableKinds = ["taxonomy", "term"]
   feedTitle = "Javier Gonel personal blog"
 
   [[params.social]]
+    name = "@graffic"
+    url = "https://x.com/graffic"
+    icon = "fa-brands fa-x-twitter"
+  [[params.social]]
     name = "Github"
     url = "https://github.com/graffic"
-    icon = "github"
-  [[params.social]]
-    name = "Twitter: @graffic"
-    url = "https://twitter.com/graffic"
-    icon = "twitter"
-  [[params.social]]
-    name = "StackExchange"
-    url = "https://stackexchange.com/users/8795/graffic?tab=accounts"
-    icon = "stack-exchange"
+    icon = "fa-brands fa-github"
   [[params.social]]
     name = "LinkedIn"
     url = "https://www.linkedin.com/in/javiergonel/en"
-    icon = "linkedin"
-  [[params.social]]
-    name = "Goodreads"
-    url = "https://www.goodreads.com/user/show/19641577"
+    icon = "fa-brands fa-linkedin"
   [[params.social]]
     name = "bolibic@gmail.com"
     url = "mailto:bolibic@gmail.com"
-    icon = "envelope"
+    icon = "fa-solid fa-envelope"
 
 [[menus.main]]
   name = "About"

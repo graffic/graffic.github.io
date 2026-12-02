@@ -1,9 +1,9 @@
 {{ define "main" }}
-<h1 class="title-with-company">{{ .Title }}</h1>
-{{- with .Params.portrait }}
-<img class="about-portrait img-responsive" src="{{ . | relURL }}" alt="{{ site.Params.author }}">
-{{- end }}
-<div class="p-with-company">
+<article class="intro">
+  <h1>{{ .Title }}</h1>
+  {{- with .Params.portrait }}
+  <img class="polaroid" src="{{ . | relURL }}" alt="{{ site.Params.author }}">
+  {{- end }}
   {{ .Content }}
-</div>
+</article>
 {{ end }}

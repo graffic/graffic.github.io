@@ -3,26 +3,21 @@
 {{- $blog := cond .Parent.IsHome . .Parent }}
 {{- if eq . $blog }}
 <h1>{{ .Title }}</h1>
-<p>These are the latest 15 entries.</p>
 {{ range first 15 .RegularPagesRecursive }}{{ partial "summary.html" . }}{{ end }}
 {{- else }}
 <h1>{{ .Title }}</h1>
 {{ range .RegularPages.GroupByDate "January" }}
-<section class="summary-list">
-  <h2>{{ .Key }}</h2>
+<section>
+  <h2 class="label">{{ .Key }}</h2>
   {{ range .Pages }}{{ partial "summary.html" . }}{{ end }}
 </section>
 {{ end }}
 {{- end }}
-<hr />
-<ul class="nav nav-pills">
-  <li{{ if eq . $blog }} class="active"{{ end }}>
-    <a href="{{ $blog.RelPermalink }}">All posts</a>
-  </li>
+<hr>
+<nav class="inline" aria-label="Archive">
+  <a href="{{ $blog.RelPermalink }}"{{ if eq . $blog }} class="active"{{ end }}>All posts</a>
   {{- range $blog.Sections.ByLinkTitle.Reverse }}
-  <li{{ if eq $ . }} class="active"{{ end }}>
-    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-  </li>
+  <a href="{{ .RelPermalink }}"{{ if eq $ . }} class="active"{{ end }}>{{ .LinkTitle }}</a>
   {{- end }}
-</ul>
+</nav>
 {{ end }}

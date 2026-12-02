@@ -9,57 +9,30 @@
   {{- end }}
   <link rel="icon" href="{{ "favicon.ico" | relURL }}">
   <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
   {{- with site.Home.OutputFormats.Get "atom" }}
   <link rel="alternate" type="application/atom+xml" href="{{ .RelPermalink }}" title="{{ site.Params.feedTitle }}">
   {{- end }}
 </head>
 
 <body>
-  <header class="main-header">
-    <div class="container">
-      <h2 class="header-title">
-        <a href="{{ site.Home.RelPermalink }}">{{ site.Params.author }}</a>
-      </h2>
-      <nav>
-        <ul class="nav">
-          {{- range site.Menus.main }}
-          <li{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}>
-            <a href="{{ .URL }}">{{ .Name }}</a>
-          </li>
-          {{- end }}
-          {{- with site.Home.OutputFormats.Get "atom" }}
-          <li>
-            <a href="{{ .RelPermalink }}" aria-label="Atom feed"><i class="fa fa-rss"></i></a>
-          </li>
-          {{- end }}
-        </ul>
-      </nav>
-    </div>
+  <header class="site-header">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Params.author }}</a>
+    <nav>
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} class="active"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      {{- with site.Home.OutputFormats.Get "atom" }}
+      <a href="{{ .RelPermalink }}" title="Atom feed">Feed</a>
+      {{- end }}
+    </nav>
   </header>
-  <div class="container main-area">
+  <main>
     {{ block "main" . }}{{ end }}
-  </div>
-  <footer class="main-footer">
-    <div class="container">
-      <div class="row">
-        <div class="col-sm-6">
-          <h2>Contact me</h2>
-          <ul>
-            <li>E-Mail: <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
-            <li>Twitter: <a href="https://twitter.com/{{ site.Params.twitter }}">@{{ site.Params.twitter }}</a></li>
-          </ul>
-        </div>
-        <div class="col-sm-6">
-          <p>{{ site.Copyright }}</p>
-          <p>Proudly powered by:</p>
-          <ul>
-            <li><a href="https://gohugo.io/">Hugo</a></li>
-            <li><a href="https://getbootstrap.com/docs/3.4/">Bootstrap 3</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  </main>
+  <footer class="site-footer">
+    <p><a href="https://x.com/{{ site.Params.twitter }}">@{{ site.Params.twitter }}</a></p>
+    <p>{{ site.Copyright }}</p>
   </footer>
 </body>
 </html>
